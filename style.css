@@ -264,57 +264,107 @@ html {
   border-radius: 10px;
 }
 
-/* shopping section */
+/* shopping cards section */
 
 .shop-section {
   background: linear-gradient(rgb(130, 231, 252), pink);
   padding-bottom: 20px;
 }
-.shopping-cards {
+
+.cards-main-container {
+  /* background-color: bisque; */
+  /* margin: 20px; */
+  width: clamp(950px, 95%, 1600px);
+  margin: 0 auto;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* align-content: center; */
+  /* align-items: center; */
+  gap: 2%;
+  /* 720px */
+  height: 720px;
+  overflow: hidden;
+}
+
+.card {
+  /* width: 21%; */
+  /* max-width: 180px; */
+  background-color: white;
+  width: clamp(281px, 21%, 350px);
+  height: 350px;
+  gap: 4%;
+  border: 1px solid black;
+  padding: 20px;
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  align-items: flex-start;
+
+  justify-content: space-between;
+}
+
+.card img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+}
+
+.items-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5%;
+}
+
+.items-container p {
+  font-size: 0.75rem;
+}
+
+.contained-image {
+  /* width: 45%; */
+  flex-basis: 45%;
+  /* height: 130x; */
+}
+
+.contained-image img {
+  height: 100px;
+  object-fit: cover;
+}
+/* .shopping-cards {
   display: flex;
   flex-wrap: wrap;
   flex-direction: row;
   gap: 20px;
   justify-content: space-evenly;
   margin: 10px;
-  /* background: linear-gradient(rgb(236, 179, 8), pink); */
   padding: 2rem;
   height: 950px;
   overflow: hidden;
 }
 
 .card-img-cntainer {
-  /* height: 300px; */
   width: 340px;
   background-color: white;
 
-  /* display: grid;
-  place-items: center; */
+
 }
 
 .card {
-  /* width: 80%;
-  height: 80%; */
-  /* border: 2px solid black; */
-  /* margin: 5px; */
+
   padding: 15px;
-  /* overflow: hidden; */
+
   display: flex;
   flex-direction: column;
-  /* gap: 10px 0px; */
+
 }
 .card-img {
-  /* display: block; */
-  /* 15px margin on each side */
-  /* width: calc(100% - 30px); */
+
   width: 100%;
   height: 350px;
-  /* fixed height — adjust to your liking */
-  /* 15px left & right margin */
-  /* margin: 0 15px;  */
-  /* crops & centers the image */
+
   object-fit: cover;
-  /* object-position: center; */
   margin: 10px 0px;
 }
 
@@ -324,7 +374,6 @@ html {
 
 .card a {
   margin-top: 5px;
-  /* margin-left: 15px; */
   color: rgb(248, 154, 3);
   font-size: 1rem;
   text-decoration: none;
@@ -332,7 +381,6 @@ html {
 
 .card h2 {
   font-size: 22px;
-  /* margin-bottom: 5px; */
 }
 
 .card a:hover {
@@ -342,7 +390,6 @@ html {
 .image-container {
   width: 100%;
   height: 400px;
-  /* object-fit: cover; */
   margin: 10px;
 }
 
@@ -350,7 +397,7 @@ html {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
+} */
 
 /* books-strip section */
 
