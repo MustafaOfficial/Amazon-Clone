@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cads Test</title>
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            /* background-color: gray; */
+            margin: 20px;
+
+        }
+
+        .cards-main-container {
+            background-color: bisque;
+            /* margin: 20px; */
+            width: clamp(950px, 95%, 1600px);
+            margin: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            /* align-content: center; */
+            /* align-items: center; */
+            gap: 2%;
+            /* 720px */
+            height: 720px;
+            overflow: hidden;
+
+        }
+
+        .card {
+            /* width: 21%; */
+            /* max-width: 180px; */
+            width: clamp(281px, 21%, 350px);
+            height: 350px;
+            gap: 4%;
+            border: 1px solid black;
+            padding: 20px;
+            display: flex;
+            flex-grow: 1;
+            flex-direction: column;
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+
+        }
+
+        .card img {
+            width: 100%;
+            height: 80%;
+            object-fit: cover;
+        }
+
+        .items-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5%;
+        }
+
+        .items-container p {
+            font-size: 0.75rem
+        }
+
+        .contained-image {
+
+            /* width: 45%; */
+            flex-basis: 45%;
+            /* height: 130x; */
+        }
+
+        .contained-image img {
+            height: 100px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body style="margin: 0 auto;">
+    <div class="cards-main-container">
+        <div class="card1 card">
+            <h3>Must-haves for every student</h3>
+            <img src="./res/card1.jpg" alt="">
+            <a href="">See More...</a>
+        </div>
+        <div class="card2 card">
+            <h3>Get your game on </h3>
+            <img src="./res/card2.jpg" alt="">
+            <a href="">See More...</a>
+
+        </div>
+        <div class="card3 card">
+            <h3>Get your game on </h3>
+            <div class="items-container">
+                <div class="item-1 contained-image">
+                    <img src="./res/extra/Furniture/Furniture (1).jpg" alt="">
+                    <p>Interior</p>
+                </div>
+                <div class="item-2 contained-image">
+                    <img src="./res/extra/Furniture/Furniture (2).jpg" alt="">
+                    <p>Exterior</p>
+                </div>
+                <div class="item-3 contained-image">
+                    <img src="./res/extra/Furniture/Furniture (3).jpg" alt="">
+                    <p>Modern</p>
+                </div>
+                <div class="item-4 contained-image">
+                    <img src="./res/extra/Furniture/Furniture (4).jpg" alt="">
+                    <p>Classic</p>
+                </div>
+            </div>
+            <a href="">See More...</a>
+
+        </div>
+        <div class="card4 card">
+            <h3>Get your game on </h3>
+            <img src="./res/card2.jpg" alt="">
+            <a href="">See More...</a>
+
+        </div>
+
+        <div class="card5 card">
+            <h3>Get your game on </h3>
+            <img src="./res/card2.jpg" alt="">
+            <a href="">See More...</a>
+
+        </div>
+        <div class="card6 card">
+            <h3>Get your game on </h3>
+
+            <img src="./res/card1.jpg" alt="">
+            <a href="">See More...</a>
+
+        </div>
+        <div class="card7 card">
+            <h3>Get your game on </h3>
+            <img src="./res/card2.jpg" alt="">
+            <a href="">See More...</a>
+        </div>
+        <div class="card8 card">
+            <h3>Get your game on </h3>
+            <img src="./res/card2.jpg" alt="">
+            <a href="">See More...</a>
+        </div>
+    </div>
+</body>
+
+</html>
