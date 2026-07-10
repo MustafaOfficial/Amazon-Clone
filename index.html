@@ -18,6 +18,7 @@
         body {
             /* background-color: gray; */
             margin: 20px;
+            background-color: rgb(227, 230, 230);
 
         }
 
@@ -65,6 +66,17 @@
 
         }
 
+        .cards-second-container {
+            width: clamp(950px, 95%, 1600px);
+            margin: 1rem auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2%;
+            height: 350px;
+            overflow: hidden;
+        }
+
         .card {
             /* width: 21%; */
             /* max-width: 180px; */
@@ -77,18 +89,19 @@
             flex-grow: 1;
             flex-direction: column;
             align-items: flex-start;
-
             justify-content: space-between;
             background-color: white;
-
-
-
         }
 
         .card img {
             width: 100%;
             height: 80%;
             object-fit: cover;
+            cursor: pointer;
+        }
+
+        .card img:hover {
+            opacity: 0.9;
         }
 
         .items-container {
@@ -119,7 +132,7 @@
             padding: 1rem;
             /* height: 500px; */
             margin: 0rem 2rem;
-            margin-top: 2rem;
+            margin-top: 1rem;
 
         }
 
@@ -127,32 +140,52 @@
             display: flex;
             gap: 2rem;
             width: 100%;
-            height: 300px;
+            height: 220px;
             padding: 1rem;
             overflow-x: auto;
             scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+            transition: scrollbar-color 0.3s ease;
         }
 
         img.book:hover {
-            /* outline: 1px solid black; */
             opacity: 0.85;
-            /* scale: 0.9; */
-            outline: 2px solid black;
         }
 
-        /* code for custom scrollbar */
+        /* Custom scrollbar: space always reserved, fades in on hover */
+        .booksStrip:hover {
+            scrollbar-color: #ee8105 #f0f0f0;
+        }
+
         .booksStrip::-webkit-scrollbar {
             height: 8px;
         }
 
+        .booksStrip::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
         .booksStrip::-webkit-scrollbar-track {
-            background: #f0f0f0;
+            background: transparent;
             border-radius: 4px;
+            transition: background-color 0.3s ease;
         }
 
         .booksStrip::-webkit-scrollbar-thumb {
-            background: #ee8105;
+            background: transparent;
             border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .booksStrip:hover::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        .booksStrip:hover::-webkit-scrollbar-thumb {
+            background: #ee8105;
         }
 
         /* Signin-Section */
@@ -335,6 +368,8 @@
         .footer-panel-5-links a:hover {
             text-decoration: underline;
         }
+
+        @media (min-width: 1000px) {}
     </style>
 </head>
 
@@ -352,13 +387,13 @@
                     <a href="">See More...</a>
                 </div>
                 <div class="card2 card">
-                    <h3>Get your game on </h3>
+                    <h3>Get your game on</h3>
                     <img src="./res/Apna College Amazon Clone ressources/card2.jpg" alt="">
                     <a href="">See More...</a>
 
                 </div>
                 <div class="card3 card">
-                    <h3>Get your game on </h3>
+                    <h3>Revamp your space</h3>
                     <div class="items-container">
                         <div class="item-1 contained-image">
                             <img src="./res/Amazon Orginal/Furniture/Furniture (1).jpg" alt="">
@@ -381,33 +416,117 @@
 
                 </div>
                 <div class="card4 card">
-                    <h3>Get your game on </h3>
-                    <img src="./res/Apna College Amazon Clone ressources/card2.jpg" alt="">
+                    <h3>School Essentials</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Schoolitems/Backpacks.jpg" alt="">
+                            <p>Backpacks</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Schoolitems/stationary.jpg" alt="">
+                            <p>Stationary</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Schoolitems/elctronics.jpg" alt="">
+                            <p>Electronics</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Schoolitems/fashion.jpg" alt="">
+                            <p>Fashion</p>
+                        </div>
+                    </div>
                     <a href="">See More...</a>
 
                 </div>
 
                 <div class="card5 card">
-                    <h3>Get your game on </h3>
-                    <img src="./res/Apna College Amazon Clone ressources/card2.jpg" alt="">
+                    <h3>Fashion Trends</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Fashion Trends/Dresses under 30$.jpg" alt="">
+                            <p>Dresses under $30</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Fashion Trends/Knites.jpg" alt="">
+                            <p>Knits</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Fashion Trends/Dresses.jpg" alt="">
+                            <p>Dresses</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Fashion Trends/shoes under 30$.jpg" alt="">
+                            <p>Shoes under $30</p>
+                        </div>
+                    </div>
                     <a href="">See More...</a>
 
                 </div>
                 <div class="card6 card">
-                    <h3>Get your game on </h3>
-
-                    <img src="./res/Apna College Amazon Clone ressources/card1.jpg" alt="">
+                    <h3>Kitchen Essentials</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/kitchen/cofee.jpg" alt="">
+                            <p>Coffee Makers</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/kitchen/cooker.jpg" alt="">
+                            <p>Cookers</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/kitchen/kattle.jpg" alt="">
+                            <p>Kettles</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/kitchen/pots and pans.jpg" alt="">
+                            <p>Pots & Pans</p>
+                        </div>
+                    </div>
                     <a href="">See More...</a>
 
                 </div>
                 <div class="card7 card">
-                    <h3>Get your game on </h3>
-                    <img src="./res/Apna College Amazon Clone ressources/card2.jpg" alt="">
+                    <h3>New Home Arrivals</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/New Home Arrivals/Bedding.jpg" alt="">
+                            <p>Bedding</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/New Home Arrivals/Decor.jpg" alt="">
+                            <p>Decor</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/New Home Arrivals/Dining.jpg" alt="">
+                            <p>Dining</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/New Home Arrivals/Home Improvement.jpg" alt="">
+                            <p>Home Improvement</p>
+                        </div>
+                    </div>
                     <a href="">See More...</a>
                 </div>
                 <div class="card8 card">
-                    <h3>Get your game on </h3>
-                    <img src="./res/Apna College Amazon Clone ressources/card2.jpg" alt="">
+                    <h3>Computers & Accessories</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/PC/Desktops.jpg" alt="">
+                            <p>Desktops</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/PC/Hard Drives.jpg" alt="">
+                            <p>Hard Drives</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/PC/Laptops.jpg" alt="">
+                            <p>Laptops</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/PC/PC accessories.jpg" alt="">
+                            <p>PC Accessories</p>
+                        </div>
+                    </div>
                     <a href="">See More...</a>
                 </div>
                 <!-- Cards End -->
@@ -425,6 +544,166 @@
                     <img class="book" src="./res/Amazon Orginal/books/book7.jpg" alt="">
                     <img class="book" src="./res/Amazon Orginal/books/book8.jpg" alt="">
                     <img class="book" src="./res/Amazon Orginal/books/book9.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="bookStrip-wrapper">
+                <h2>Today's Deals</h2>
+                <div class="booksStrip">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/51-U5dEbEBL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/61o6SkL3DOL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/717N8Qghl9L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/718RbhzhVbL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71KuGgYip5L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71O5-I-kA6L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71Si2QlAb3L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71Zg-lIkXeL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71kHwy9jklL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71lylM-9P4L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71oqfMsZf6L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/71tGN2LBhrL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/81331aSHcAL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 1/81p7GAw1qbL-_AC_SY200_.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="bookStrip-wrapper">
+                <h2>Frequently repurchased in</h2>
+                <div class="booksStrip">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/614Aa2V0n5L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/615nMXGWGfL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61HKYltNaYS-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61ISm4VDefL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61ZHlBou39L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61hMADKz9DL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61ogJHd4yVL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61r0Zuf9vPL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/61tqxqIxFAL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/712wdsCwBkL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/714-nP-noeL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/714wHQaTgQL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/71Fko9GZ67L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/71JAEr3GRXL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/71Qj1rbW0XL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/71lv4oq11yL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/71wGv7Fh2AL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/81XcnosN30L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 2/81tO-ES-nvL-_AC_SY200_.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="bookStrip-wrapper">
+                <h2>Inspired by your browsing history</h2>
+                <div class="booksStrip">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/51JzwHcjh1L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/51wDsZxtTLL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/6166aC2kObL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/61Cev2aFG5L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/61GzQfBa-lL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/61KOLIOMSNL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/61SuPkDGYfL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/61x-LF9fyYL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/710JBjr8xAL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/710PdcSAm6L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/71C3a048GxL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/71UObPvtX-L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/71WIt4USefL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/71xD9Fdl09L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/81-oQBvBR-L-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/81PMogf2pbL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/81QmYmbz-SL-_AC_SY200_.jpg" alt="">
+                    <img class="book" src="./res/Amazon Orginal/Strip 3/91wgdLWJc2L-_AC_SY200_.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="cards-second-container">
+                <div class="card9 card">
+                    <h3>Computers & Accessories</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 1/Fuji_Defect_Reduction_1x_Hard_Drives-_SY116_CB549022351_.jpg" alt="">
+                            <p>Hard Drives</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 1/Fuji_Defect_Reduction_1x_Laptop-_SY116_CB549022351_.jpg" alt="">
+                            <p>Laptops</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 1/Fuji_Defect_Reduction_1x_Monitors-_SY116_CB549022351_.jpg" alt="">
+                            <p>Monitors</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 1/Fuji_Defect_Reduction_1x_PC-_SY116_CB549022351_.jpg" alt="">
+                            <p>PCs</p>
+                        </div>
+                    </div>
+                    <a href="">See more</a>
+                </div>
+                <div class="card10 card">
+                    <h3>Beauty must-haves</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 2/Fuji_BTF_Quad_Cards_1x_Brushes-_SY116_CB558654384_.jpg" alt="">
+                            <p>Brushes</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 2/Fuji_BTF_Quad_Cards_1x_Make-up-_SY116_CB558654384_.jpg" alt="">
+                            <p>Make-up</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 2/Fuji_BTF_Quad_Cards_1x_Mirrors-_SY116_CB558654384_.jpg" alt="">
+                            <p>Mirrors</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 2/Fuji_BTF_Quad_Cards_1x_Sponges-_SY116_CB558654384_.jpg" alt="">
+                            <p>Sponges</p>
+                        </div>
+                    </div>
+                    <a href="">See more</a>
+                </div>
+                <div class="card11 card">
+                    <h3>Gaming essentials</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 3/CE24_SUM_GW_DQC_NE_GamingWeek_Xbox_v2_1x-_SY116_CB558844445_.jpg" alt="">
+                            <p>Xbox</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 3/CE24_SUM_GW_DQC_NW_GamingWeek_PC_v2_1x-_SY116_CB558844445_.jpg" alt="">
+                            <p>PC Gaming</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 3/CE24_SUM_GW_DQC_SE_GamingWeek_Nintendo_v2_1x-_SY116_CB558844.jpg" alt="">
+                            <p>Nintendo</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 3/CE24_SUM_GW_DQC_SW_GamingWeek_Sony_v2_1x-_SY116_CB558844445_.jpg" alt="">
+                            <p>PlayStation</p>
+                        </div>
+                    </div>
+                    <a href="">See more</a>
+                </div>
+                <div class="card12 card">
+                    <h3>Shop top categories</h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 4/Fuji_Defect_Reduction_1x_Beauty-_SY116_CB549022351_.jpg" alt="">
+                            <p>Beauty</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 4/Fuji_Defect_Reduction_1x_Books-_SY116_CB549022351_.jpg" alt="">
+                            <p>Books</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 4/Fuji_Defect_Reduction_1x_Desktops-_SY116_CB549022351_.jpg" alt="">
+                            <p>Desktops</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/Amazon Orginal/Cards Second Strip/Card 4/Fuji_Defect_Reduction_1x_Fashion-_SY116_CB549022351_.jpg" alt="">
+                            <p>Fashion</p>
+                        </div>
+                    </div>
+                    <a href="">See more</a>
                 </div>
             </div>
 
