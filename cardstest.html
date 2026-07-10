@@ -22,10 +22,11 @@
         }
 
         .cards-main-container {
-            background-color: bisque;
+            /* background-color: bisque; */
             /* margin: 20px; */
             width: clamp(950px, 95%, 1600px);
-            margin: 20px;
+            margin: 0 auto;
+            /* padding: 20px; */
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -35,7 +36,8 @@
             /* 720px */
             height: 720px;
             overflow: hidden;
-
+            position: absolute;
+            top: 290px
         }
 
         .card {
@@ -52,6 +54,8 @@
             align-items: flex-start;
 
             justify-content: space-between;
+            background-color: white;
+
 
 
         }
@@ -84,76 +88,101 @@
             height: 100px;
             object-fit: cover;
         }
+
+        .bg-holder {
+            height: 600px;
+            /* background: linear-gradient(rgb(130, 231, 252), pink); */
+            display: flex;
+            justify-content: center;
+            position: relative;
+
+        }
+
+        .bg-holder .bg-image {
+            width: clamp(950px, 98%, 1600px);
+            object-fit: cover;
+            /* visibility: hidden; */
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
     </style>
 </head>
 
 <body style="margin: 0 auto;">
-    <div class="cards-main-container">
-        <div class="card1 card">
-            <h3>Must-haves for every student</h3>
-            <img src="./res/card1.jpg" alt="">
-            <a href="">See More...</a>
-        </div>
-        <div class="card2 card">
-            <h3>Get your game on </h3>
-            <img src="./res/card2.jpg" alt="">
-            <a href="">See More...</a>
+    <div class="bg-holder">
+        <img class="bg-image" src="./res/bg/619geyiQI5L._SX3000_.jpg" alt="Background Image">
 
-        </div>
-        <div class="card3 card">
-            <h3>Get your game on </h3>
-            <div class="items-container">
-                <div class="item-1 contained-image">
-                    <img src="./res/extra/Furniture/Furniture (1).jpg" alt="">
-                    <p>Interior</p>
-                </div>
-                <div class="item-2 contained-image">
-                    <img src="./res/extra/Furniture/Furniture (2).jpg" alt="">
-                    <p>Exterior</p>
-                </div>
-                <div class="item-3 contained-image">
-                    <img src="./res/extra/Furniture/Furniture (3).jpg" alt="">
-                    <p>Modern</p>
-                </div>
-                <div class="item-4 contained-image">
-                    <img src="./res/extra/Furniture/Furniture (4).jpg" alt="">
-                    <p>Classic</p>
-                </div>
+        <div class="cards-main-container">
+            <!-- cards Start -->
+            <div class="card1 card">
+                <h3>Must-haves for every student</h3>
+                <img src="./res/card1.jpg" alt="">
+                <a href="">See More...</a>
             </div>
-            <a href="">See More...</a>
+            <div class="card2 card">
+                <h3>Get your game on </h3>
+                <img src="./res/card2.jpg" alt="">
+                <a href="">See More...</a>
 
-        </div>
-        <div class="card4 card">
-            <h3>Get your game on </h3>
-            <img src="./res/card2.jpg" alt="">
-            <a href="">See More...</a>
+            </div>
+            <div class="card3 card">
+                <h3>Get your game on </h3>
+                <div class="items-container">
+                    <div class="item-1 contained-image">
+                        <img src="./res/extra/Furniture/Furniture (1).jpg" alt="">
+                        <p>Interior</p>
+                    </div>
+                    <div class="item-2 contained-image">
+                        <img src="./res/extra/Furniture/Furniture (2).jpg" alt="">
+                        <p>Exterior</p>
+                    </div>
+                    <div class="item-3 contained-image">
+                        <img src="./res/extra/Furniture/Furniture (3).jpg" alt="">
+                        <p>Modern</p>
+                    </div>
+                    <div class="item-4 contained-image">
+                        <img src="./res/extra/Furniture/Furniture (4).jpg" alt="">
+                        <p>Classic</p>
+                    </div>
+                </div>
+                <a href="">See More...</a>
 
-        </div>
+            </div>
+            <div class="card4 card">
+                <h3>Get your game on </h3>
+                <img src="./res/card2.jpg" alt="">
+                <a href="">See More...</a>
 
-        <div class="card5 card">
-            <h3>Get your game on </h3>
-            <img src="./res/card2.jpg" alt="">
-            <a href="">See More...</a>
+            </div>
 
-        </div>
-        <div class="card6 card">
-            <h3>Get your game on </h3>
+            <div class="card5 card">
+                <h3>Get your game on </h3>
+                <img src="./res/card2.jpg" alt="">
+                <a href="">See More...</a>
 
-            <img src="./res/card1.jpg" alt="">
-            <a href="">See More...</a>
+            </div>
+            <div class="card6 card">
+                <h3>Get your game on </h3>
 
-        </div>
-        <div class="card7 card">
-            <h3>Get your game on </h3>
-            <img src="./res/card2.jpg" alt="">
-            <a href="">See More...</a>
-        </div>
-        <div class="card8 card">
-            <h3>Get your game on </h3>
-            <img src="./res/card2.jpg" alt="">
-            <a href="">See More...</a>
+                <img src="./res/card1.jpg" alt="">
+                <a href="">See More...</a>
+
+            </div>
+            <div class="card7 card">
+                <h3>Get your game on </h3>
+                <img src="./res/card2.jpg" alt="">
+                <a href="">See More...</a>
+            </div>
+            <div class="card8 card">
+                <h3>Get your game on </h3>
+                <img src="./res/card2.jpg" alt="">
+                <a href="">See More...</a>
+            </div>
+            <!-- Cards End -->
         </div>
     </div>
+
+
 </body>
 
 </html>

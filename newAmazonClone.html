@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Amazon Clone</title>
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            /* background-color: gray; */
+            margin: 20px;
+
+        }
+
+        .bg-holder {
+            /* height: 600px; */
+            /* background: linear-gradient(rgb(130, 231, 252), pink); */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* margin: 0 auto; */
+
+        }
+
+        .bg-holder .bg-image {
+            width: clamp(1500px, 98%, 1600px);
+            object-fit: cover;
+            /* visibility: hidden; */
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .positioning-main-container {
+            width: clamp(950px, 100%, 1600px);
+            position: absolute;
+            top: 290px
+        }
+
+        .cards-main-container {
+            /* background-color: bisque; */
+            /* margin: 20px; */
+            width: clamp(950px, 95%, 1600px);
+            margin: 0 auto;
+            /* padding: 20px; */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            /* align-content: center; */
+            /* align-items: center; */
+            gap: 2%;
+            /* 720px */
+            height: 720px;
+            overflow: hidden;
+
+        }
+
+        .card {
+            /* width: 21%; */
+            /* max-width: 180px; */
+            width: clamp(281px, 21%, 350px);
+            height: 350px;
+            gap: 4%;
+            border: 1px solid black;
+            padding: 20px;
+            display: flex;
+            flex-grow: 1;
+            flex-direction: column;
+            align-items: flex-start;
+
+            justify-content: space-between;
+            background-color: white;
+
+
+
+        }
+
+        .card img {
+            width: 100%;
+            height: 80%;
+            object-fit: cover;
+        }
+
+        .items-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5%;
+        }
+
+        .items-container p {
+            font-size: 0.75rem
+        }
+
+        .contained-image {
+
+            /* width: 45%; */
+            flex-basis: 45%;
+            /* height: 130x; */
+        }
+
+        .contained-image img {
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .bookStrip-wrapper {
+            background-color: white;
+            padding: 1rem;
+            /* height: 500px; */
+            margin: 0rem 2rem;
+            margin-top: 2rem;
+
+        }
+
+        .booksStrip {
+            display: flex;
+            gap: 2rem;
+            width: 100%;
+            height: 300px;
+            padding: 1rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+
+        img.book:hover {
+            /* outline: 1px solid black; */
+            opacity: 0.85;
+            /* scale: 0.9; */
+            outline: 2px solid black;
+        }
+
+        /* code for custom scrollbar */
+        .booksStrip::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .booksStrip::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .booksStrip::-webkit-scrollbar-thumb {
+            background: #ee8105;
+            border-radius: 4px;
+        }
+
+        /* Signin-Section */
+        .signin-frame {
+            padding: 20px 0px;
+        }
+
+        .Signin-container {
+            padding: 25px 0px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            border-top: 2px solid rgb(211, 211, 211);
+            border-bottom: 2px solid rgb(211, 211, 211);
+        }
+
+        .sign-in-btn {
+            background-color: #ffd814;
+            width: 15%;
+            min-width: 150px;
+            height: 30px;
+            border-radius: 50px;
+            border: none;
+        }
+
+        .sign-in-btn:hover {
+            cursor: pointer;
+            background-color: rgb(236, 236, 42);
+        }
+
+
+        /* Footer Section */
+        .footer-panel-1 {
+            color: white;
+            font-size: 0.85rem;
+            /* text-align: center; */
+            background-color: rgb(55, 71, 90);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-panel-1 a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-panel-1 a:hover {
+            color: #cccccc;
+        }
+
+        .footer-panel-2 {
+            display: flex;
+            background-color: rgb(35, 47, 62);
+            justify-content: space-between;
+            color: white;
+            /* padding: 40px 0px; */
+            padding: 40px 15vw;
+            min-width: 900px;
+        }
+
+        .footer-panel-2 h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-panel-2 ul {
+            display: flex;
+            flex-direction: column;
+            /* justify-content: flex-start; */
+            gap: 10px;
+        }
+
+        .footer-panel-2 a {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer-panel-2 a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-panel-3 {
+            /* height: 100px; */
+            border-top: 1px solid rgb(80, 80, 80);
+            background-color: #232f3e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            padding: 20px 15vw;
+            min-width: 900px;
+        }
+
+        .footer-panel-3 img {
+            width: 100px;
+            height: auto;
+        }
+
+        .footer-panel-3 .box {
+            height: 30px;
+            border: 0.1px solid rgb(199, 198, 198);
+            border-radius: 3px;
+            color: #c7cccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px;
+        }
+
+        .footer-panel-3 .box:hover {
+            color: #ffffff;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .footer-panel-4 {
+            background-color: #131a22;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 5px;
+            height: 400px;
+            padding: 20px 100px;
+            min-width: 900px;
+            padding: 20px 15vw;
+        }
+
+        .container {
+            padding: 5px;
+            text-wrap: wrap;
+            width: 150px;
+        }
+
+        .container:hover {
+            text-decoration: underline;
+            text-decoration-color: #818b8d;
+        }
+
+        .footer-panel-4 .heading {
+            font-size: 0.9rem;
+            color: #c7cccc;
+            margin-bottom: 3px;
+        }
+
+        .footer-panel-4 .txt {
+            font-size: 0.8rem;
+            color: #818b8d;
+        }
+
+        .footer-panel-5 {
+            background-color: #131a22;
+            color: #e9e9e9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            padding-bottom: 30px;
+            min-width: 900px;
+        }
+
+        .footer-panel-5-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-panel-5 a {
+            text-decoration: none;
+            color: #e6e6e6;
+        }
+
+        .footer-panel-5-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body style="margin: 0 auto;">
+    <div class="bg-holder">
+        <img class="bg-image" src="./res/bg/619geyiQI5L._SX3000_.jpg" alt="Background Image">
+
+        <div class="positioning-main-container">
+
+            <div class="cards-main-container">
+                <!-- cards Start -->
+                <div class="card1 card">
+                    <h3>Must-haves for every student</h3>
+                    <img src="./res/card1.jpg" alt="">
+                    <a href="">See More...</a>
+                </div>
+                <div class="card2 card">
+                    <h3>Get your game on </h3>
+                    <img src="./res/card2.jpg" alt="">
+                    <a href="">See More...</a>
+
+                </div>
+                <div class="card3 card">
+                    <h3>Get your game on </h3>
+                    <div class="items-container">
+                        <div class="item-1 contained-image">
+                            <img src="./res/extra/Furniture/Furniture (1).jpg" alt="">
+                            <p>Interior</p>
+                        </div>
+                        <div class="item-2 contained-image">
+                            <img src="./res/extra/Furniture/Furniture (2).jpg" alt="">
+                            <p>Exterior</p>
+                        </div>
+                        <div class="item-3 contained-image">
+                            <img src="./res/extra/Furniture/Furniture (3).jpg" alt="">
+                            <p>Modern</p>
+                        </div>
+                        <div class="item-4 contained-image">
+                            <img src="./res/extra/Furniture/Furniture (4).jpg" alt="">
+                            <p>Classic</p>
+                        </div>
+                    </div>
+                    <a href="">See More...</a>
+
+                </div>
+                <div class="card4 card">
+                    <h3>Get your game on </h3>
+                    <img src="./res/card2.jpg" alt="">
+                    <a href="">See More...</a>
+
+                </div>
+
+                <div class="card5 card">
+                    <h3>Get your game on </h3>
+                    <img src="./res/card2.jpg" alt="">
+                    <a href="">See More...</a>
+
+                </div>
+                <div class="card6 card">
+                    <h3>Get your game on </h3>
+
+                    <img src="./res/card1.jpg" alt="">
+                    <a href="">See More...</a>
+
+                </div>
+                <div class="card7 card">
+                    <h3>Get your game on </h3>
+                    <img src="./res/card2.jpg" alt="">
+                    <a href="">See More...</a>
+                </div>
+                <div class="card8 card">
+                    <h3>Get your game on </h3>
+                    <img src="./res/card2.jpg" alt="">
+                    <a href="">See More...</a>
+                </div>
+                <!-- Cards End -->
+            </div>
+
+            <div class="bookStrip-wrapper">
+                <h2>Best Sellers</h2>
+                <div class="booksStrip">
+                    <img class="book" src="./res/books/book1.jpg" alt="">
+                    <img class="book" src="./res/books/book2.jpg" alt="">
+                    <img class="book" src="./res/books/book3.jpg" alt="">
+                    <img class="book" src="./res/books/book4.jpg" alt="">
+                    <img class="book" src="./res/books/book5.jpg" alt="">
+                    <img class="book" src="./res/books/book6.jpg" alt="">
+                    <img class="book" src="./res/books/book7.jpg" alt="">
+                    <img class="book" src="./res/books/book8.jpg" alt="">
+                    <img class="book" src="./res/books/book9.jpg" alt="">
+                </div>
+            </div>
+
+            <section class="Signin-section">
+                <div class="signin-frame">
+                    <div class="Signin-container">
+                        <h2>See personlized recommendations</h2>
+                        <button class="sign-in-btn">Sign in</button>
+                        <p style="font-size: 0.7rem;">New customer? <a href="#"
+                                style="color: rgb(68, 68, 165); font-size: 0.7rem;">Start here</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <div class="footer-panel-1">
+                    <a href="">Back To Top</a>
+                </div>
+
+                <div class="footer-panel-2">
+                    <ul>
+                        <h3>Get to Know Us</h3>
+                        <a href="">Careers</a>
+                        <a href="">Blog</a>
+                        <a href="">About Amazon</a>
+                        <a href="">Investor Relations</a>
+                        <a href="">Amazon Devices</a>
+                        <a href="">Amazon Science</a>
+                    </ul>
+
+                    <ul>
+                        <h3>Get to Know Us</h3>
+                        <a href="">Careers</a>
+                        <a href="">Blog</a>
+                        <a href="">About Amazon</a>
+                        <a href="">Investor Relations</a>
+                        <a href="">Amazon Devices</a>
+                        <a href="">Amazon Science</a>
+                    </ul>
+
+                    <ul>
+                        <h3>Get to Know Us</h3>
+                        <a href="">Careers</a>
+                        <a href="">Blog</a>
+                        <a href="">About Amazon</a>
+                        <a href="">Investor Relations</a>
+                        <a href="">Amazon Devices</a>
+                        <a href="">Amazon Science</a>
+                    </ul>
+
+                    <ul>
+                        <h3>Get to Know Us</h3>
+                        <a href="">Careers</a>
+                        <a href="">Blog</a>
+                        <a href="">About Amazon</a>
+                        <a href="">Investor Relations</a>
+                        <a href="">Amazon Devices</a>
+                        <a href="">Amazon Science</a>
+                    </ul>
+                </div>
+
+                <div class="footer-panel-3">
+                    <img src="./res/amazon_logo.png" alt="">
+                    <div class="lang-box box"><i class="fa-solid fa-earth-africa"></i> English</div>
+                    <div class="currency-box box">
+                        <p><b style="color: white;">PKR</b></p>
+                        Pakistani Rupee
+                    </div>
+                    <div class="country box">
+                        <i class="fa-solid fa-flag" style="color: rgb(238, 101, 8);"></i>
+                        United States
+                    </div>
+                </div>
+
+                <div class="footer-panel-4">
+
+                </div>
+
+                <div class="footer-panel-5">
+                    <div class="footer-panel-5-links">
+                        <a href="">Conditions of Use</a>
+                        <a href="">Privacy Notice</a>
+                        <a href="">Consumer Health Data Privacy Disclosure</a>
+                        <a href="">Your Ads Privacy Choices</a>
+                    </div>
+
+                    <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+                </div>
+            </footer>
+
+        </div>
+
+    </div>
+
+
+
+</body>
+<script>
+
+    console.log(document.querySelector(".footer-panel-4"));
+
+    let footerItems = [
+        { heading: "Amazon Music", text: "Stream millions of songs" },
+        { heading: "Amazon Ads", text: "Reach customers wherever they spend their time" },
+        { heading: "6pm", text: "Score deals on fashion brands" },
+        { heading: "AbeBooks", text: "Books, art & collectibles" },
+        { heading: "ACX", text: "Audiobook Publishing Made Easy" },
+        { heading: "Sell on Amazon", text: "Start a Selling Account" },
+        { heading: "Veeqo", text: "Shipping Software Inventory Management" },
+
+        { heading: "Amazon Business", text: "Everything For Your Business" },
+        { heading: "AmazonGlobal", text: "Ship Orders Internationally" },
+        { heading: "Amazon Web Services", text: "Scalable Cloud Computing Services" },
+        { heading: "Audible", text: "Listen to Books & Original Audio Performances" },
+        { heading: "Box Office Mojo", text: "Find Movie Box Office Data" },
+        { heading: "Goodreads", text: "Book reviews & recommendations" },
+        { heading: "IMDb", text: "Movies, TV & Celebrities" },
+
+        { heading: "IMDbPro", text: "Get Info Entertainment Professionals Need" },
+        { heading: "Kindle Direct Publishing", text: "Indie Digital & Print Publishing Made Easy" },
+        { heading: "Prime Video Direct", text: "Video Distribution Made Easy" },
+        { heading: "Shopbop", text: "Designer Fashion Brands" },
+        { heading: "Woot!", text: "Deals and Shenanigans" },
+        { heading: "Zappos", text: "Shoes & Clothing" },
+        { heading: "Ring", text: "Smart Home Security Systems" },
+
+        { heading: "eero WiFi", text: "Stream 4K Video in Every Room" },
+        { heading: "Blink", text: "Smart Security for Every Home" },
+        { heading: "Neighbors App", text: "Real-Time Crime & Safety Alerts" },
+        { heading: "PillPack", text: "Pharmacy Simplified" }
+    ];
+
+
+    footerItems.forEach(item => {
+        let container = document.createElement("span");
+        container.classList.add("container");
+        document.querySelector(".footer-panel-4").appendChild(container);
+
+        let h = document.createElement("p");
+        h.classList.add("heading");
+        h.innerHTML = item.heading;
+        container.appendChild(h);
+
+        let txt = document.createElement("p");
+        txt.innerHTML = item.text;
+        txt.classList.add("txt");
+        container.appendChild(txt);
+    });
+
+
+
+</script>
+
+</html>

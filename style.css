@@ -240,35 +240,30 @@ html {
   margin-bottom: 15px;
 }
 
-.div1 {
-  height: 100px;
-  width: 100px;
-  background-color: red;
-  border: 2px;
-  border-radius: 10px;
+.bg-holder {
+  /* height: 600px; */
+  /* background: linear-gradient(rgb(130, 231, 252), pink); */
+  /* display: flex; */
+  justify-content: center;
+  position: relative;
 }
 
-.div1:hover {
-  border: 10px solid black;
-}
-
-.div2 {
-  height: 100px;
-  width: 100px;
-  background-color: yellow;
-}
-
-.div2:hover {
-  outline: 4px solid rgb(48, 203, 255);
-  /* outline-offset: 10px; */
-  border-radius: 10px;
+.bg-holder .bg-image {
+  width: clamp(950px, 98%, 1600px);
+  object-fit: cover;
+  /* visibility: hidden; */
+  /* mask-image: linear-gradient(to bottom, black 60%, transparent 100%); */
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
 }
 
 /* shopping cards section */
 
 .shop-section {
-  background: linear-gradient(rgb(130, 231, 252), pink);
-  padding-bottom: 20px;
+  /* background: linear-gradient(rgb(130, 231, 252), pink);
+  padding-bottom: 20px; */
+  position: absolute;
+  top: 290px;
 }
 
 .cards-main-container {
@@ -284,8 +279,10 @@ html {
   /* align-items: center; */
   gap: 2%;
   /* 720px */
-  height: 720px;
+  height: 740px;
   overflow: hidden;
+  /* position: absolute;
+  top: 290px; */
 }
 
 .card {
@@ -421,6 +418,8 @@ html {
 img.book:hover {
   /* outline: 1px solid black; */
   opacity: 0.85;
+  /* scale: 0.9; */
+  outline: 2px solid black;
 }
 
 /* code for custom scrollbar */
