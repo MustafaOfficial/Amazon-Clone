@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            /* min-height: 100vh; */
+            background: #f5f5f5;
+            margin-left: 260px;
+            /* margin: 10px; */
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #232f3e;
+            color: #fff;
+            padding: 24px;
+            padding-bottom: 50px;
+            height: 100vh;
+            position: fixed;
+            left: 0px;
+            /* margin-top: -10px; */
+
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar nav a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 10px 12px;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .content {
+            flex: 1;
+            padding: 32px;
+            box-sizing: border-box;
+        }
+
+        .content h1 {
+            margin-top: 0;
+        }
+
+        .sidebar-lists {
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-lower-list a:hover {
+            color: red;
+            outline: 2px solid black;
+        }
+
+        .test-div {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .test-div:hover {
+            border: 2px solid black;
+
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <h2>Shop Categories</h2>
+        <nav class="sidebar-lists">
+            <ul class="sidebar-top-list">
+                <li><a href="#">Today's Deals</a></li>
+                <li><a href="#">Customer Service</a></li>
+                <li><a href="#">Registry</a></li>
+                <li><a href="#">Gift Cards</a></li>
+                <li><a href="#">Sell</a></li>
+            </ul>
+            <ul class="sidebar-lower-list">
+                <li><a href="">Profile</li></a>
+                <li><a href="">Setting</li></a>
+                <li><a href="">Privacy</li></a>
+            </ul>
+        </nav>
+    </aside>
+    <main class="content">
+        <h1>Sidebar Boilerplate</h1>
+        <p>This is a simple sidebar layout structure for a front-end project.</p>
+        <div style="background-color: yellow; height: 2000px;"></div>
+    </main>
+    <!-- <div class="test-div" style="height: 100px; width: 100px; background-color: red;">This is just atesting</div> -->
+</body>
+
+</html>
