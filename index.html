@@ -27,16 +27,18 @@
             /* background: linear-gradient(rgb(130, 231, 252), pink); */
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            /* justify-content: center; */
+            /* align-items: center; */
             position: relative;
             /* margin: 0 auto; */
-
         }
 
         .bg-holder .bg-image {
             width: clamp(1500px, 98%, 1600px);
             object-fit: cover;
+            position: relative;
+            left: 50%;
+            transform: translateX(max(-50%, calc(-300px - 50vw)));
             /* visibility: hidden; */
             mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
             -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
@@ -45,36 +47,39 @@
         .positioning-main-container {
             width: clamp(950px, 100%, 1600px);
             position: absolute;
-            top: 290px
+            top: 290px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            /* padding: 0 20px; */
+            box-sizing: border-box;
         }
 
         .cards-main-container {
-            /* background-color: bisque; */
-            /* margin: 20px; */
-            width: clamp(950px, 95%, 1600px);
+            width: clamp(950px, 100%, 1600px);
             margin: 0 auto;
-            /* padding: 20px; */
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            /* align-content: center; */
-            /* align-items: center; */
             gap: 2%;
-            /* 720px */
             height: 720px;
             overflow: hidden;
+            padding: 0rem 2rem;
 
         }
 
         .cards-second-container {
-            width: clamp(950px, 95%, 1600px);
-            margin: 1rem auto 0;
+            width: clamp(950px, 100%, 1600px);
+            margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 2%;
             height: 350px;
             overflow: hidden;
+            padding: 0rem 2rem;
+            margin: 1rem 0rem;
+
         }
 
         .card {
@@ -191,6 +196,7 @@
         /* Signin-Section */
         .signin-frame {
             padding: 20px 0px;
+            background-color: white;
         }
 
         .Signin-container {
