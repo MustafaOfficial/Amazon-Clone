@@ -13,12 +13,14 @@ body {
 
 /* ===== Navbar Styles (from old_style.css) ===== */
 .navbar {
+  width: clamp(950px, 100%, 1600px);
   height: 60px;
   background-color: #0f1111;
   display: flex;
   align-items: center;
   padding: 0px 5px;
   justify-content: space-between;
+  margin: 0 auto;
 }
 
 .navbar-logo {
@@ -184,14 +186,15 @@ body {
 }
 
 .top-panel {
+  width: clamp(950px, 100%, 1600px);
   height: 40px;
   background-color: rgb(55, 55, 55);
   color: white;
   display: flex;
   flex-direction: row;
   align-items: center;
-
   font-size: 0.9rem;
+  margin: 0 auto;
 }
 
 .top-panel-item {
@@ -211,13 +214,23 @@ body {
   display: flex;
   flex-direction: column;
   /* justify-content: center; */
-  /* align-items: center; */
+  align-items: center;
   position: relative;
   /* margin: 0 auto; */
+  /* width: 100%; */
+  /* min-width: 1000px; */
+}
+
+.bg-image-wrapper {
+  width: clamp(950px, 100%, 1600px);
+  overflow-x: hidden;
+  margin: 0 auto;
 }
 
 .bg-holder .bg-image {
   width: clamp(1500px, 98%, 1600px);
+  /* width: 98%; */
+  /* max-width: 1600px; */
   object-fit: cover;
   position: relative;
   left: 50%;
@@ -225,6 +238,7 @@ body {
   /* visibility: hidden; */
   mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  margin: 0 auto;
 }
 
 .positioning-main-container {
@@ -518,7 +532,7 @@ img.book:hover {
 .footer-panel-4 .heading {
   font-size: 0.9rem;
   color: #c7cccc;
-  margin-bottom: 3px;
+  /* margin-bottom: 3px; */
 }
 
 .footer-panel-4 .txt {
